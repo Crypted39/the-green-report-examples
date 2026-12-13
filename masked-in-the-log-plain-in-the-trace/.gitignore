@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+# storage state is a login: never commit it
+.auth/
+trace-check/

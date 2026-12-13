@@ -1,0 +1,15 @@
+{
+  "name": "masked-in-the-log-plain-in-the-trace",
+  "private": true,
+  "scripts": {
+    "app": "node server.js",
+    "test:leaky": "playwright test -c leaky.config.ts",
+    "test:fixed": "playwright test -c fixed.config.ts",
+    "scan": "node scan-artifacts.mjs test-results playwright-report",
+    "replay": "node replay-from-trace.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "adm-zip": "^0.6.1"
+  }
+}

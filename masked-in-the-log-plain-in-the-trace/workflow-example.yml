@@ -1,0 +1,20 @@
+- name: Run tests
+  run: npx playwright test
+  env:
+    TEST_USER: ${{ secrets.TEST_USER }}
+    TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
+- name: Scan artifacts for secrets
+  id: scan
+  if: ${{ !cancelled() }}
+  run: node scan-artifacts.mjs test-results playwright-report
+  env:
+    TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
+- name: Upload report
+  if: ${{ !cancelled() && steps.scan.outcome == 'success' }}
+  uses: actions/upload-artifact@v7
+  with:
+    name: playwright-report
+    path: playwright-report/
+    retention-days: 7
