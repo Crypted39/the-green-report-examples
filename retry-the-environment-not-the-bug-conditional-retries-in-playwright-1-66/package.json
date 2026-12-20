@@ -1,0 +1,22 @@
+{
+  "name": "retry-the-environment-not-the-bug-conditional-retries-in-playwright-1-66",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "node app/server.mjs",
+    "test": "playwright test",
+    "test:legacy": "playwright test -c playwright.legacy.config.ts",
+    "lab": "playwright test -c lab/lab.config.ts",
+    "lab:immediate": "cross-env RETRY_STRATEGY=immediate playwright test -c lab/strategy/strategy.config.ts",
+    "lab:deferred": "cross-env RETRY_STRATEGY=deferred playwright test -c lab/strategy/strategy.config.ts",
+    "lab:isolated": "cross-env RETRY_STRATEGY=isolated playwright test -c lab/strategy/strategy.config.ts",
+    "typecheck": "tsc -p .",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.0.0",
+    "cross-env": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}
