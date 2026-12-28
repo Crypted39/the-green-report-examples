@@ -1,0 +1,20 @@
+{
+  "name": "playwright-passkey-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "node app/server.mjs",
+    "test": "playwright test",
+    "lab": "playwright test -c lab/lab.config.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.2.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.0.0",
+    "typescript": "^7.1.2"
+  }
+}

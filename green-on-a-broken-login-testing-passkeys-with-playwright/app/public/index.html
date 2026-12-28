@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Passkey demo</title>
+  <style>
+    body { font: 16px/1.5 system-ui; max-width: 26rem; margin: 3rem auto; padding: 0 1rem; }
+    form { display: grid; gap: .5rem; margin-top: 1.5rem; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main id="login" hidden>
+    <h1>Sign in</h1>
+    <button id="passkey-login">Sign in with a passkey</button>
+    <form id="password-login">
+      <label>Email <input name="email" type="email" autocomplete="username webauthn" required /></label>
+      <label>Password <input name="password" type="password" required /></label>
+      <button>Sign in with password</button>
+    </form>
+  </main>
+  <main id="account" hidden>
+    <h1>Your account</h1>
+    <p>Signed in as <b id="email"></b></p>
+    <h2>Passkeys</h2>
+    <ul id="passkeys" aria-label="Passkeys"></ul>
+    <button id="add-passkey">Add a passkey</button>
+    <button id="logout">Sign out</button>
+  </main>
+  <p id="message" role="alert"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
